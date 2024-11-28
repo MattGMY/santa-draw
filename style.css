@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+body {
+    background-color: #140033;
+}
+
+h1 {
+    color: #fff;
+    font-family: "Great Vibes", cursive;
+    text-align: center;
+    line-height: 65px;
+    font-size: 5em;
+    cursor: default
+}
+
+h2 {
+    margin-left: 50px;
+    color: #fff;
+    font-family: "Great Vibes", cursive;
+    font-size: 3em;
+}
+
+.bloc{
+    display: flex;
+    border-radius: 15px;
+    width: 250px;
+    height: 150px;
+    border: dashed 3px #fff;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 2em;
+    cursor: pointer;
+}
+
+.prevent-select {
+    -webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10 and IE 11 */
+    user-select: none; /* Standard syntax */
+  }
+
+.users {
+    background-color: #fff;
+    display: flex;
+    border-radius: 15px;
+    width: 250px;
+    height: 150px;
+    align-items: center;
+    justify-content: center;
+    color: #140033;
+    font-size: 2em;
+    cursor: pointer;
+    font-family: "Great Vibes", cursive;
+}
+
+#users {
+    display: flex;
+    margin-left: 25px;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: start;
+}
+
+#prizes {
+    display: flex;
+    margin-left: 25px;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: start;
+}
+
+.bottom{
+    display: flex;
+    height: 100%;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+a {
+    background-color: #fff;
+    color: #140033;
+    padding: 10px;
+    text-decoration: none;
+    border-radius: 20px;
+    margin-top: 20px;
+    font-size: 30px;
+    font-family: "Great Vibes", cursive;
+}

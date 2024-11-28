@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>🎅</title>
+</head>
+<body>
+    <div class="snow">
+        <h1 class="prevent-select">
+            Le tirage<br>
+            au sort <br>
+            de Noël 🎅
+        </h1>
+        <h2>Participants</h2>
+        <div id="users">
+            <div onclick="addUser()" class="bloc"><strong>+</strong></div>
+        </div>
+        <h2>Prix</h2>
+        <div id="prizes">
+            <div onclick="addPrizes()" class="bloc"><strong>+</strong></div>
+        </div>
+        <div class="bottom">
+            <a onclick="startDraw()">Continuer</a>
+        </div>
+    </div>
+    <script src="./index.js"></script>
+</body>
+</html>
