@@ -113,27 +113,45 @@ const assignUsersToPrizes = () => {
     const prizesCopy = [...lesPrix];
     associations = []; // Réinitialiser les associations
 
-    // Mélanger les utilisateurs
+    // Mélanger les utilisateurs et les prix
     const shuffledUsers = [...usersCopy].sort(() => Math.random() - 0.5);
+    const shuffledPrizes = [...prizesCopy].sort(() => Math.random() - 0.5);
 
-    // Décaler les utilisateurs pour éviter qu'ils soient associés à eux-mêmes
-    const rotatedUsers = [...shuffledUsers.slice(1), shuffledUsers[0]];
+    // Associer chaque utilisateur à un autre utilisateur (autrePersonne) et un prix
+    let selfPicked = true;
+    while (selfPicked) {
+        selfPicked = false;
+        associations = []; // Réinitialiser les associations pour cette itération
 
-    // Associer chaque utilisateur à une autre personne et un prix
-    shuffledUsers.forEach((currentUser, index) => {
-        const otherUser = rotatedUsers[index];
-        const prize = prizesCopy.splice(Math.floor(Math.random() * prizesCopy.length), 1)[0];
+        // Mélanger les utilisateurs pour éviter qu'ils se piquent eux-mêmes
+        const rotatedUsers = [...shuffledUsers.slice(1), shuffledUsers[0]]; // Décaler les utilisateurs pour éviter qu'ils se piquent eux-mêmes
 
-        associations.push({
-            utilisateur: currentUser,
-            autrePersonne: otherUser,
-            prix: prize,
+        shuffledUsers.forEach((currentUser, index) => {
+            const otherUser = rotatedUsers[index]; // La personne à qui l'utilisateur doit offrir un cadeau
+            const prize = shuffledPrizes[index]; // Prix pour cet utilisateur
+
+            // Vérifier qu'un utilisateur ne se pioche pas lui-même
+            if (currentUser === otherUser) {
+                selfPicked = true;
+            } else {
+                associations.push({
+                    utilisateur: currentUser,
+                    autrePersonne: otherUser,
+                    prix: prize,
+                });
+            }
         });
-    });
+
+        // Si quelqu'un se pioche, mélanger à nouveau
+        if (selfPicked) {
+            shuffledUsers.sort(() => Math.random() - 0.5);
+            shuffledPrizes.sort(() => Math.random() - 0.5);
+        }
+    }
 
     console.log("Associations générées :", associations);
 
-    // Démarrer l'affichage avec un délai
+    // Démarrer l'affichage avec un délai et dans un ordre aléatoire
     displayAssociationsWithDelay();
 };
 
@@ -141,10 +159,13 @@ const displayAssociationsWithDelay = () => {
     const displayArea = document.querySelector(".text"); // Zone d'affichage
     let index = 0;
 
+    // Mélanger les associations pour l'affichage
+    const shuffledAssociations = [...associations].sort(() => Math.random() - 0.5); // Mélanger les associations
+
     // Fonction pour afficher les associations avec un délai
     const displayNext = () => {
         // Si toutes les associations sont affichées
-        if (index >= associations.length) {
+        if (index >= shuffledAssociations.length) {
             imag.forEach((imag) => {
                 imag.style.display = "none"; // Cache chaque bloc
             });
@@ -153,8 +174,8 @@ const displayAssociationsWithDelay = () => {
         }
 
         // Afficher d'abord le nom de la personne concernée pendant 5 secondes
-        const currentAssociation = associations[index];
-        displayArea.innerHTML = `
+        const currentAssociation = shuffledAssociations[index];
+        displayArea.innerHTML = ` 
             <h2>
                 Le prochain tirage est pour ${currentAssociation.utilisateur},<br>
                 préparez-vous !
@@ -164,7 +185,7 @@ const displayAssociationsWithDelay = () => {
         // Attendre 5 secondes avant d'afficher l'association complète
         setTimeout(() => {
             // Afficher l'association complète après 5 secondes
-            displayArea.innerHTML = `
+            displayArea.innerHTML = ` 
                 <h2>
                     Bonjour ${currentAssociation.utilisateur},<br>
                     tu dois acheter un cadeau pour ${currentAssociation.autrePersonne}<br>
@@ -182,7 +203,6 @@ const displayAssociationsWithDelay = () => {
     // Démarrer l'affichage
     displayNext();
 };
-
 
 
 // Générer des flocons de neige
