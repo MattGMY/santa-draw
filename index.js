@@ -1,6 +1,13 @@
 const lesUtilisateurs = [];
 const lesPrix = [];
 
+const blocs = document.querySelectorAll(".bloc");
+const h2 = document.querySelectorAll("h2");
+const btn = document.querySelectorAll(".bottom");
+const users = document.querySelectorAll("#users");
+const prizes = document.querySelectorAll("#prizes");
+const imag = document.querySelectorAll(".img"); // Sélectionner tous les éléments avec la classe "bloc"
+
 const addUser = () => {
     const newDiv = document.createElement("div");
     newDiv.className = "users";
@@ -89,20 +96,7 @@ const createOrUpdatePrize = (newDiv) => {
     }
 };
 
-const startDraw = () =>{
-    let index = Math.floor(Math.random()*lesUtilisateurs.length);
-    console.log(lesUtilisateurs[index])
-    let indexOpp = Math.floor(Math.random()*lesUtilisateurs.length);
-    while(indexOpp == index){
-        indexOpp = Math.floor(Math.random()*lesUtilisateurs.length);
-    }
-    console.log(lesUtilisateurs[indexOpp])
-    lesUtilisateurs.splice(index, 1);
-
-    let index2 = Math.floor(Math.random()*lesPrix.length);
-    console.log(lesPrix[index2])
-    lesPrix.splice(index2, 1);
-}
+let associations = []; // Stocker les associations globalement
 
 const assignUsersToPrizes = () => {
     if (lesUtilisateurs.length === 0 || lesPrix.length === 0) {
@@ -117,7 +111,7 @@ const assignUsersToPrizes = () => {
 
     const usersCopy = [...lesUtilisateurs];
     const prizesCopy = [...lesPrix];
-    const associations = [];
+    associations = []; // Réinitialiser les associations
 
     // Mélanger les utilisateurs
     const shuffledUsers = [...usersCopy].sort(() => Math.random() - 0.5);
@@ -137,32 +131,104 @@ const assignUsersToPrizes = () => {
         });
     });
 
-    // Vérification du tableau associations
-    console.log("Associations à envoyer : ", associations);
+    console.log("Associations générées :", associations);
 
-    // Envoyer les emails
-    associations.forEach((association, index) => {
-        console.log(`Envoi de l'email n°${index + 1} :`);
-        console.log(`Utilisateur: ${association.utilisateur} - Autre personne: ${association.autrePersonne} - Prix: ${association.prix}`);
-
-        // const emailData = {
-        //     service_id: 'service_508zuqv', // Remplacez par votre ID de service EmailJS
-        //    // template_id: 'template_o82oihw', // Remplacez par votre ID de template EmailJS
-        //     user_id: '1w0lQXfIsbOwsmSUL', // Remplacez par votre ID utilisateur EmailJS
-        //     template_params: {
-        //         to_email: association.email,
-        //         from_email: "matthieu.gaymay@gmail.com",
-        //         subject: "Tirage au sort des cadeaux",
-        //         message: `Bonjour ${association.utilisateur}, tu dois acheter un cadeau pour ${association.autrePersonne} avec un budget maximum de ${association.prix}.`
-        //     }
-        // };
-
-        // emailjs.send(emailData.service_id, emailData.template_params, emailData.user_id)
-        //     .then(response => {
-        //         console.log(`Email envoyé avec succès à ${association.email} :`, response);
-        //     })
-        //     .catch(error => {
-        //         console.error(`Erreur lors de l'envoi de l'email à ${association.email} :`, error);
-        //     });
-    });
+    // Démarrer l'affichage avec un délai
+    displayAssociationsWithDelay();
 };
+
+const displayAssociationsWithDelay = () => {
+    const displayArea = document.querySelector(".text"); // Zone d'affichage
+    let index = 0;
+
+    // Fonction pour afficher les associations avec un délai
+    const displayNext = () => {
+        // Si toutes les associations sont affichées
+        if (index >= associations.length) {
+            imag.forEach((imag) => {
+                imag.style.display = "none"; // Cache chaque bloc
+            });
+            displayArea.innerHTML = "<h1>C'est terminé 🎄🎅</h1>";
+            return;
+        }
+
+        // Afficher d'abord le nom de la personne concernée pendant 5 secondes
+        const currentAssociation = associations[index];
+        displayArea.innerHTML = `
+            <h2>
+                Le prochain tirage est pour ${currentAssociation.utilisateur},<br>
+                préparez-vous !
+            </h2>
+        `;
+
+        // Attendre 5 secondes avant d'afficher l'association complète
+        setTimeout(() => {
+            // Afficher l'association complète après 5 secondes
+            displayArea.innerHTML = `
+                <h2>
+                    Bonjour ${currentAssociation.utilisateur},<br>
+                    tu dois acheter un cadeau pour ${currentAssociation.autrePersonne}<br>
+                    d'une valeur de ${currentAssociation.prix}.
+                </h2>
+            `;
+
+            index++; // Passer à la suivante
+
+            // Appeler cette fonction à nouveau après 10 secondes
+            setTimeout(displayNext, 10000); // Attendre encore 10 secondes avant de passer à l'association suivante
+        }, 10000); // 5 secondes avant d'afficher l'association complète
+    };
+
+    // Démarrer l'affichage
+    displayNext();
+};
+
+
+
+// Générer des flocons de neige
+function generateSnowflakes() {
+    const snowContainer = document.querySelector('body');
+    const numberOfSnowflakes = 100; // Le nombre de flocons
+
+    for (let i = 0; i < numberOfSnowflakes; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+        snowflake.style.left = `${Math.random() * 100}vw`; // Positionnement aléatoire en largeur
+        snowflake.style.animationDuration = `${Math.random() * 5 + 5}s`; // Durée d'animation entre 5 et 10 secondes
+        snowflake.style.animationDelay = `${Math.random() * 5}s`; // Retard aléatoire
+        snowContainer.appendChild(snowflake);
+    }
+}
+
+generateSnowflakes(); // Appeler la fonction pour générer les flocons
+
+
+function startDraw(){
+    blocs.forEach((bloc) => {
+        bloc.style.display = "none"; // Cache chaque bloc
+    });
+    h2.forEach((h2) => {
+        h2.style.display = "none"; // Cache chaque bloc
+    });
+    btn.forEach((btn) => {
+        btn.style.display = "none"; // Cache chaque bloc
+    });
+    users.forEach((users) => {
+        users.style.display = "none"; // Cache chaque bloc
+    });
+    prizes.forEach((prizes) => {
+        prizes.style.display = "none"; // Cache chaque bloc
+    });
+
+    
+
+    imag.forEach((imag) => {
+        imag.classList.add("centered");
+        const img = document.createElement("img"); // Créer une balise <img>
+        img.src = "./red.png"; // URL de l'image
+        img.style.width = "500px"; // Dimensions de l'image
+        img.style.height = "500px";
+        img.classList.add("gift")
+        imag.appendChild(img); // Ajouter l'image comme enfant du bloc
+    });
+}

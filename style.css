@@ -1,7 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 
+:root::-webkit-scrollbar{
+    display: none;
+  }
+  
+  :root {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
 body {
     background-color: #140033;
+    margin: 0;
+    padding: 0;
+    position: relative;
 }
 
 h1 {
@@ -9,7 +21,7 @@ h1 {
     font-family: "Great Vibes", cursive;
     text-align: center;
     line-height: 65px;
-    font-size: 5em;
+    font-size: 4.8em;
     cursor: default
 }
 
@@ -75,6 +87,7 @@ h2 {
     width: 100%;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
 }
 
 a {
@@ -87,3 +100,130 @@ a {
     font-size: 30px;
     font-family: "Great Vibes", cursive;
 }
+
+.snow {
+    text-align: center;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.prevent-select {
+    user-select: none;
+}
+
+/* Animation de la neige */
+@keyframes snowfall {
+    0% {
+        transform: translateY(-100px);
+    }
+    100% {
+        transform: translateY(100vh);
+    }
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    animation: snowfall linear infinite;
+    opacity: 0.8;
+    z-index: 999;
+}
+
+/* Générer plusieurs flocons de neige */
+.snowflake:nth-child(1) {
+    animation-duration: 6s;
+    animation-delay: 0s;
+    left: 10%;
+    animation-timing-function: linear;
+}
+
+.snowflake:nth-child(2) {
+    animation-duration: 8s;
+    animation-delay: 2s;
+    left: 20%;
+    animation-timing-function: linear;
+}
+
+.snowflake:nth-child(3) {
+    animation-duration: 7s;
+    animation-delay: 1s;
+    left: 30%;
+    animation-timing-function: linear;
+}
+
+.snowflake:nth-child(4) {
+    animation-duration: 6s;
+    animation-delay: 3s;
+    left: 40%;
+    animation-timing-function: linear;
+}
+
+.snowflake:nth-child(5) {
+    animation-duration: 8s;
+    animation-delay: 4s;
+    left: 50%;
+    animation-timing-function: linear;
+}
+
+.snowflake:nth-child(6) {
+    animation-duration: 7s;
+    animation-delay: 2s;
+    left: 60%;
+    animation-timing-function: linear;
+}
+
+.snowflake:nth-child(7) {
+    animation-duration: 6s;
+    animation-delay: 5s;
+    left: 70%;
+    animation-timing-function: linear;
+}
+
+.snowflake:nth-child(8) {
+    animation-duration: 8s;
+    animation-delay: 6s;
+    left: 80%;
+    animation-timing-function: linear;
+}
+
+.snowflake:nth-child(9) {
+    animation-duration: 7s;
+    animation-delay: 3s;
+    left: 90%;
+    animation-timing-function: linear;
+}
+
+.centered {
+    display: flex; /* Active le mode flexbox */
+    justify-content: center; /* Centre horizontalement */
+    align-items: center; /* Centre verticalement */
+    height: 100%; /* Assurez-vous que le conteneur a une hauteur définie */
+    width: 100%; /* Facultatif : s'étend sur toute la largeur */
+    position: relative; /* Nécessaire si les dimensions ne sont pas explicites */
+    animation: jump-shaking 0.83s infinite;
+}
+
+@keyframes jump-shaking {
+    0% { transform: translateX(0) }
+    25% { transform: translateY(-9px) }
+    35% { transform: translateY(-9px) rotate(17deg) }
+    55% { transform: translateY(-9px) rotate(-17deg) }
+    65% { transform: translateY(-9px) rotate(17deg) }
+    75% { transform: translateY(-9px) rotate(-17deg) }
+    100% { transform: translateY(0) rotate(0) }
+  }
+
+  .img:hover{
+    cursor: pointer;
+  }
+
+  .text{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
